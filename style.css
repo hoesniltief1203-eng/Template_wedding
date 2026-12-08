@@ -1211,6 +1211,14 @@ body.locked .demo-btn {
 /* ==========================================================================
    7. ACARA & HITUNG MUNDUR (EVENT SECTION)
    ========================================================================== */
+.countdown-caption {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: #eeddcc;
+  margin: -0.55rem auto 0.9rem;
+}
+
 .countdown {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

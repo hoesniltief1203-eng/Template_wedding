@@ -11,9 +11,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   const CONFIG = {
     coupleShort: 'Aprizal & Afifah',
-    weddingDateISO: '2026-12-27T08:00:00+07:00',
-    calendarStart: '20261227T010000Z',
-    calendarEnd: '20261229T100000Z',
+    weddingDateISO: '2026-12-29T13:00:00+07:00', // Resepsi: Selasa, 29 Desember 2026 jam 13.00 WIB
+    calendarStart: '20261229T060000Z', // 29 Des 2026 13.00 WIB (UTC+7)
+    calendarEnd: '20261229T090000Z',   // 29 Des 2026 16.00 WIB (UTC+7)
     venueName: 'Jl. Lkr. Alas Roban No.1551, Siwaduk, Sentul, Kec. Gringsing, Kabupaten Batang, Jawa Tengah 51281',
     hostWhatsappNumber: '6285720014330', // Nomor WA penerima RSVP (Afifatul Hidayah)
   };
@@ -615,28 +615,44 @@ document.addEventListener('DOMContentLoaded', () => {
   initButterflies();
 
   // --------------------------------------------------------------------------
-  // 6. HITUNG MUNDUR (COUNTDOWN TIMER)
+  // 6. HITUNG MUNDUR (COUNTDOWN TIMER — MENUJU RESEPSI 29 DES 2026 13.00 WIB)
   // --------------------------------------------------------------------------
   const targetTime = new Date(CONFIG.weddingDateISO).getTime();
   const elDays = document.getElementById('cd-days');
   const elHours = document.getElementById('cd-hours');
   const elMinutes = document.getElementById('cd-minutes');
   const elSeconds = document.getElementById('cd-seconds');
+  let countdownTimer = null;
 
   function updateCountdown() {
-    const diff = Math.max(0, targetTime - Date.now());
-    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const m = Math.floor((diff / (1000 * 60)) % 60);
-    const s = Math.floor((diff / 1000) % 60);
+    const diff = Number.isFinite(targetTime) ? Math.max(0, targetTime - Date.now()) : 0;
+    const totalSeconds = Math.floor(diff / 1000);
+    const d = Math.floor(totalSeconds / 86400);
+    const h = Math.floor((totalSeconds % 86400) / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
 
     if (elDays) elDays.textContent = String(d).padStart(2, '0');
     if (elHours) elHours.textContent = String(h).padStart(2, '0');
     if (elMinutes) elMinutes.textContent = String(m).padStart(2, '0');
     if (elSeconds) elSeconds.textContent = String(s).padStart(2, '0');
+
+    return diff;
   }
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
+
+  function scheduleCountdown() {
+    clearTimeout(countdownTimer);
+    const diff = updateCountdown();
+    if (diff > 0) {
+      const msUntilNextSecond = (diff % 1000) || 1000;
+      countdownTimer = setTimeout(scheduleCountdown, msUntilNextSecond + 20);
+    }
+  }
+
+  scheduleCountdown();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) scheduleCountdown();
+  });
 
   // Link Google Calendar
   const btnCal = document.getElementById('btn-save-calendar');
