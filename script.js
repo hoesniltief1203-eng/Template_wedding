@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     calendarStart: '20261229T060000Z', // 29 Des 2026 13.00 WIB (UTC+7)
     calendarEnd: '20261229T090000Z',   // 29 Des 2026 16.00 WIB (UTC+7)
     venueName: 'Jl. Lkr. Alas Roban No.1551, Siwaduk, Sentul, Kec. Gringsing, Kabupaten Batang, Jawa Tengah 51281',
-    hostWhatsappNumber: '6285720014330', // Nomor WA penerima RSVP (Afifatul Hidayah)
+    hostWhatsappNumber: '6281514148300', // Nomor WA penerima konfirmasi kehadiran (081514148300)
   };
 
   // Pastikan browser tidak pernah mengembalikan posisi scroll ke tengah halaman saat reload/buka
